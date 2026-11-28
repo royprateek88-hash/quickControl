@@ -1,0 +1,11 @@
+Quick Control v3.5 — Made by Roy · © 2026 Roy
+
+1. Run ONE of these (an older running Quick Control is closed automatically):
+   - QuickControl-standalone.exe  → any Windows 10 (19041+) / 11 PC, nothing to install
+   - QuickControl.exe             → smaller, needs the .NET 8 Desktop Runtime
+2. SmartScreen: More info → Run anyway (the exe isn't code-signed).
+3. Check the version: Settings sidebar shows "v3.5 · Made by Roy".
+4. ChatGPT / Codex: make sure you're signed in once (run "codex login" in a terminal, or use 1-Click Setup in Jax).
+5. Problems? Send %AppData%\QuickControl\error.log
+
+Contents: the two exes, source\ (full source + git history), README.md (all changes).

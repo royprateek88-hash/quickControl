@@ -119,6 +119,16 @@ All eight cards in `Views/Pages.xaml` were rebuilt to the Figma "Quick Control v
 - The Settings scale slider now goes from 0.85× to 2× in 0.05 steps, so you can fine-tune the size.
 - Expanded panels are now **400×204** (was 376×204), giving titles and content more room. Every panel is still the same size.
 
+### v3.5: ChatGPT (Codex CLI) fixed
+Checked against the official Codex app-server documentation:
+- **Launch:** Codex was started with `codex app-server --stdio`, but `--stdio` isn't a valid flag, so the server exited immediately. It now runs `codex app-server`; stdio is the default transport.
+- **Handshake:** the handshake notification was `notifications/initialized` (the MCP name). Codex expects `initialized`, and rejects requests until it receives it ("Not initialized").
+- **Message format:** the `"jsonrpc":"2.0"` field is no longer sent, because Codex omits it on the wire.
+- **Server requests that Quick Control doesn't handle** (for example user-input or MCP form requests) now get an error reply. Before, they got no answer, and the turn hung forever.
+- **Approval requests:**
+  - IDs can be numbers or strings.
+  - The command in an approval request can be text or an argument list, so approval cards no longer fail on the list form.
+
 ## Not verified yet
 This was built on Linux; I couldn't run the WPF UI there. Things to check first on Windows:
 

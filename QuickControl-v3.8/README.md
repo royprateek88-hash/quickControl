@@ -129,6 +129,43 @@ Checked against the official Codex app-server documentation:
   - IDs can be numbers or strings.
   - The command in an approval request can be text or an argument list, so approval cards no longer fail on the list form.
 
+### v3.6: "This operation was cancelled" (Codex)
+- **Cause:** Jax wrote its messages to the CLIs as UTF-8 *with* a byte-order mark, which put an invisible character in front of the first JSON line. Codex couldn't read the `initialize` request, never answered, and Jax timed out with "This operation was cancelled".
+- **Fix:** messages are now written as UTF-8 without the mark. This applies to every CLI that reads from Jax, including Claude's stream-json input.
+- **Start-up timeout:** now 45 s. If Codex still doesn't respond, the card shows Codex's own last output instead of a generic error.
+- **Error card:** says "Sign-in needed", "Install needed" or "Something went wrong" instead of always "Setup needed".
+
+### v3.7: Claude/Antigravity approvals, user files, CLI setup in the panel
+- **Claude inline approvals:** Jax launched Claude with `--permission-prompts host`, which isn't a Claude Code option. It now uses `--permission-prompt-tool stdio`: Claude sends each permission request to Jax, Jax shows Allow/Deny in the notch, and sends the answer back. The PermissionRequest hook is kept as a fallback for Jax's own Claude runs.
+- **Antigravity inline approvals:**
+  - These travel through the qc-hook. The hook is now reinstalled automatically before each Antigravity or Claude run if it's missing, for example when the CLI was installed after Quick Control started.
+  - This needs Settings › "Sync local AI CLI approvals" turned on, which is the default.
+- **User files and settings:**
+  - Claude and Codex now run in your user folder instead of an empty work folder, so they can reach your files and pick up your home-level instructions (CLAUDE.md / AGENTS.md).
+  - Codex runs read-only there, and anything that writes or runs a command asks for approval in the notch.
+  - Antigravity keeps its small work folder, since it indexes its workspace and a whole profile would slow every reply.
+- **AI CLIs view in the Jax panel:** open it with the gear icon (an amber dot means a CLI is missing). It lists Antigravity, Claude Code and Codex with:
+  - whether each is installed and which one is in use;
+  - **Set up** (1-Click install + sign-in), **Sign in** and **Use** for each one;
+  - a link to model settings.
+
+  "Other options" on the setup and error cards now opens this list.
+- **Antigravity "Sign in"** now runs `agy` to sign in, or installs it first if it's missing, instead of only opening the website.
+
+### v3.8: faster Claude, Antigravity editor approvals, attention pill for other apps
+- **Claude Code is much faster.** Claude Code accepts many messages in one process, so Jax now keeps a warm Claude process:
+  - it starts when the Jax panel opens;
+  - each message goes straight to it, with no Node/Claude start-up, settings/MCP loading or `--resume` per message;
+  - it stays alive between follow-ups;
+  - New chat, switching CLI or model, Stop and quitting the app end it cleanly.
+
+  This matches the persistent Codex server added in v3.3.
+- **Antigravity editor approvals come through Jax.** The hook now asks the notch for approval for the editor's agent as well as the `agy` command line, for commands and file changes (run, write, edit, delete, create, move). If nobody answers within ~3 minutes, the action is **denied** instead of silently allowed. If Quick Control isn't running at all, Antigravity behaves as before.
+- **"Needs you" pill for other apps.** When Claude or ChatGPT desktop, LM Studio, Ollama, Cursor, Windsurf, VS Code or Windows Terminal flash their taskbar button to ask for attention, the notch shows a pill such as "Claude needs you" with the window title.
+  - Clicking the pill brings that app's window to the front.
+  - This uses the Windows shell hook, so it needs no permission or setup.
+  - Approval still happens inside those apps, since they offer no way for another app to answer.
+
 ## Not verified yet
 This was built on Linux; I couldn't run the WPF UI there. Things to check first on Windows:
 

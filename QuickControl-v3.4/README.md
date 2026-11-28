@@ -89,6 +89,36 @@ All eight cards in `Views/Pages.xaml` were rebuilt to the Figma "Quick Control v
 - **Media pill:** the title trims at 160 px and the pill tops out at 268 px. The visualizer and privacy dots can never be cropped (the old 206 px limit cut them off).
 - **Checks run:** every XAML binding was validated against its view-model, and every resource key was confirmed to exist before use. The validator itself was confirmed to catch an injected typo.
 
+### v3.3: backend fixes
+- **Restored lost change hooks.** The source recovery had dropped 7 small methods that react when a setting changes:
+  - The volume slider now changes the system volume again.
+  - The beat-meter (equalizer) audio capture starts when music plays.
+  - Page-switch animations, Notes saving and Do Not Disturb are restored.
+- **Replies no longer disappear.** Jax's own CLI runs were being picked up by the external-agent watcher and treated as an outside task. They are now ignored while running and for 75 s afterwards, and the hook script skips them (`QC_OWN_RUN=1`).
+- **Switching CLI or model in Settings takes effect immediately.** It resets the session and leaves any stale external session.
+- **Codex is faster.** One persistent `codex app-server` is started when the Jax panel opens and reused for every turn, instead of starting a new one per message.
+- **Antigravity is faster.** The PostToolUse "*" hook is gone; it launched PowerShell after every tool call.
+- **Approvals:**
+  - Claude and Codex approve/deny arrive in-stream; their hooks no longer duplicate the prompt.
+  - Antigravity uses the hook. It needs "Sync local AI CLI approvals" turned on, which is the default.
+- **1-Click Setup:**
+  - Antigravity: `winget Google.AntigravityCLI`.
+  - Claude Code: `winget Anthropic.ClaudeCode`, falling back to npm.
+  - Codex: npm, installing Node.js LTS first if needed.
+  - Each opens its sign-in afterwards; CLI lookups are cached and refreshed after an install.
+- **Hover:**
+  - Opens Jax only while a task is running or waiting for approval.
+  - Otherwise opens Media while music is playing, or Home.
+- **Media:**
+  - The pill is now at most 224 px wide (title 118 px).
+  - The volume control was removed from the output switcher.
+- **Robustness:** background exceptions are logged to `%AppData%\QuickControl\error.log` instead of crashing the app.
+
+### v3.4: more compact
+- The default notch scale is now **1.1×** instead of 1.25×, which makes all text, buttons and pills about 12 % smaller. If you were on the old 1.25 default, you're moved to 1.1 once.
+- The Settings scale slider now goes from 0.85× to 2× in 0.05 steps, so you can fine-tune the size.
+- Expanded panels are now **400×204** (was 376×204), giving titles and content more room. Every panel is still the same size.
+
 ## Not verified yet
 This was built on Linux; I couldn't run the WPF UI there. Things to check first on Windows:
 

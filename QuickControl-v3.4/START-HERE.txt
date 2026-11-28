@@ -1,0 +1,11 @@
+Quick Control v3.4 — Made by Roy · © 2026 Roy
+
+1. Run ONE of these (an older running Quick Control is closed automatically):
+   - QuickControl-standalone.exe  → any Windows 10 (19041+) / 11 PC, nothing to install  ← use this on other PCs
+   - QuickControl.exe             → smaller, needs the .NET 8 Desktop Runtime
+2. SmartScreen: More info → Run anyway (the exe isn't code-signed).
+3. Check the version: Settings sidebar shows "v3.4 · Made by Roy".
+4. Size: Settings › scale slider (0.85×–2×, default 1.1×).
+5. Problems? Send %AppData%\QuickControl\error.log
+
+Contents: the two exes, source\ (full source + git history; build with: dotnet build -c Release), README.md (all changes).

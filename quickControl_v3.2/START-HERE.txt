@@ -1,9 +1,0 @@
-Quick Control v3.2 — Made by Roy · © 2026 Roy
-
-1. Run QuickControl.exe (needs .NET 8 Desktop Runtime) or QuickControl-standalone.exe (needs nothing).
-   An older running Quick Control is closed automatically.
-2. SmartScreen: More info → Run anyway (the exe isn't code-signed).
-3. Check the version: Settings sidebar shows "v3.2 · Made by Roy".
-
-Contents: the two exes, source\ (full source + git history, build with: dotnet build -c Release), README.md (changes).
-Your settings in %AppData%\QuickControl\settings.json are kept.

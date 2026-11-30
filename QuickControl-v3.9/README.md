@@ -166,6 +166,13 @@ Checked against the official Codex app-server documentation:
   - This uses the Windows shell hook, so it needs no permission or setup.
   - Approval still happens inside those apps, since they offer no way for another app to answer.
 
+### v3.9: approvals stay with the right CLI
+- **Antigravity sessions you run yourself (editor or `agy` in a terminal) no longer send approvals to the notch.** The hook hands them back with no decision, so Antigravity applies its own approval settings. The v3.8 hook asked the notch before every write or command, even ones Antigravity would have run without asking, which caused the repeated approvals. Approvals still come to the notch for Antigravity runs that Jax starts.
+- **Jax no longer switches CLI on its own.**
+  - If Jax is busy with your chat on one CLI, approval requests from a different CLI are passed straight back to that CLI, which asks in its own window.
+  - After you answer an approval from another CLI's session, Jax returns to your selected CLI and what it was showing. Before, Jax stayed on the other CLI until New chat.
+- **When "Sync local AI CLI approvals" is off,** requests from other sessions are passed back the same way instead of waiting 3 minutes.
+
 ## Not verified yet
 This was built on Linux; I couldn't run the WPF UI there. Things to check first on Windows:
 

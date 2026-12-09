@@ -1,0 +1,11 @@
+Quick Control v3.9 — Made by Roy · © 2026 Roy
+
+1. Run ONE of these (an older running Quick Control is closed automatically):
+   - QuickControl-standalone.exe  → any Windows 10 (19041+) / 11 PC, nothing to install
+   - QuickControl.exe             → smaller, needs the .NET 8 Desktop Runtime
+2. SmartScreen: More info → Run anyway (the exe isn't code-signed).
+3. Check the version: Settings sidebar shows "v3.9 · Made by Roy".
+4. Restart Antigravity (and open a NEW terminal for agy / claude / codex) so they load the updated hook.
+5. Problems? Send the text on Jax's error card or %AppData%\QuickControl\error.log
+
+Contents: the two exes, source\ (full source + git history), README.md (all changes).
